@@ -1,0 +1,22 @@
+{
+    "name": "proyecto_servidor/proyecto2",
+    "description": "Biblioteca",
+    "type": "project",
+    "autoload": {
+        "psr-4": {
+            "App\\": "App/"
+        }
+    },
+    "authors": [
+        {
+            "name": "María José Grau"
+        }
+    ],
+    "require": {
+        "ramsey/uuid": "^4.9",
+        "nesbot/carbon": "^3.10",
+        "phroute/phroute": "^2.2",
+        "respect/validation": "^2.4",
+      "ext-pdo": "*"
+    }
+}

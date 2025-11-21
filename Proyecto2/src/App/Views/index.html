@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="./estilo.css">
+    <title>Gestor de Libros</title>
+</head>
+<body>
+
+<h1>Gestor de Libros</h1>
+
+<h2>Insertar Libro</h2>
+<input id="titulo" placeholder="Título"><br>
+<input id="autor" placeholder="Autor"><br>
+<input id="precio" placeholder="Precio" type="number" step="0.01"><br>
+<button onclick="insertar()">Guardar libro</button>
+
+<h2>Modificar Precio</h2>
+<input id="tituloMod" placeholder="Título"><br>
+<input id="precioMod" placeholder="Nuevo precio" type="number" step="0.01"><br>
+<button onclick="modificar()">Modificar</button>
+
+<h2>Listado de libros</h2>
+<button onclick="listar()">Ver libros</button>
+
+<pre id="resultado"></pre>
+
+<script src="./app.js"></script>
+</body>
+</html>
