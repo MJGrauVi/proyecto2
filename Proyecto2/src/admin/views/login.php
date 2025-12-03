@@ -1,10 +1,13 @@
+<?php
+$titulo="Administracion de Netflix";
+?>
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Administracion de Netflix</title>
+    <title><?=titulo?></title>
     <link rel="stylesheet" href="viewsNetflix/css/cuenta.css" /><!-- Aplico css externo -->
     <link rel="shortcut icon" type="image/jpg" href="viewsNetflix/img/netflix-flavicon.png" />
     <meta name="keywords" content="html,css,clon netflix" />

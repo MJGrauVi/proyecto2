@@ -14,10 +14,11 @@ $router->any('/', function(){
     return 'Esta es la URL principal de mi aplicación';
 });
 $router->get('/login', function(){
-    return include_once "admin/views/login.php";
+
+    return include_once __DIR__ ."/admin/views/login.php";
 });
 $router->get('/administracion', function(){
-    return include_once "admin/views/welcome.php";
+    return include_once __DIR__ ."/admin/views/welcome.php";
 });
 $router->get('/administracion/peliculas', function(){
     return include_once __DIR__ . "/admin/views/peliculas.php";
@@ -48,15 +49,59 @@ $router->post('letra-dni', function(){
     $respuesta = calcularLetraDni($_POST['dni']);
     return "Para el DNI ". ($_POST['dni']) . " la letra es " . $respuesta;
 });
-$router->get('administracion/movie/create',function(){ //Muestra el formulario de creación.
+$router->get('administracion/movie/create',function(){ //ok Muestra el formulario de creación.
     include_once "admin/views/addPelicula.php";
+
 });
 $router->get('administracion/movie/{$id}/edit',function(){ //Muodificar una pelicula.
     include_once "admin/views/editPelicula.php";
 });
 //Rutas de trabajo con peliculas.
-$router->post('/movie', function(){
+$router->post('/movie', function(){ //ok se recogen los datos del formulario.
     //Ruta para guardar una pelicula.
+    //Muestra por pantalla los datos de la peticion(para depurar).
+    /*var_dump($_POST);
+    var_dump($_FILES);
+*/
+    $carpetas = scandir(__DIR__);//Lista los archivos y directorios del directorio actual __DIR__(VAR/WWW/HTML).
+/*
+    var_dump($carpetas); //Muestra el array listado.
+    if(!array_search('uploaded', $carpetas)){
+        mkdir(__DIR__."/uploaded");
+        move_uploaded_file($_FILES['poster']['tmp_name'], __DIR__."/uploaded/".$_FILES['poster']['name']);
+    }else{
+        move_uploaded_file($_FILES['poster']['tmp_name'], __DIR__."/uploaded/".$_FILES['poster']['name']);
+    }
+
+    //$carpetas = scandir(__DIR__);*/
+
+    // suponemos $carpetas = scandir(__DIR__);
+
+// Nombre de la carpeta que quieres usar
+    $folder = 'uploaded';
+
+// crear carpeta si no existe
+    if (!in_array($folder, $carpetas)) {
+        // crear con comprobación de éxito
+        if (!mkdir(__DIR__ . "/$folder", 0755, true)) {
+            // manejar error (aquí simple mensaje)
+            echo "Error creando carpeta $folder";
+            return;
+        }
+    }
+
+// ruta destino (usar basename para evitar path traversal por el nombre del fichero)
+    $filename = basename($_FILES['poster']['name']);
+    $destino = __DIR__ . "/$folder/" . $filename;
+
+// mover el fichero (comprueba que exista tmp_name)
+    if (!move_uploaded_file($_FILES['poster']['tmp_name'], $destino)) {
+        echo "Error al mover el archivo";
+        return;
+    }
+
+    echo "Archivo subido correctamente.";
+
 });
 $router->delete('/movie/{id}', function($id){
     //Ruta para realizar el borrado de una pelicula.
